@@ -1,0 +1,89 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    line-height: 1.6;
+    background-color: #f5f5f5; /* subtle background for contrast */
+    color: #333;
+}
+h1, h2, h3 {
+    color: #222;
+    margin-bottom: 0.5rem;
+}
+
+.flex-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+.column {
+    flex: 1;
+    min-width: 280px;
+    padding: 0.5rem;
+}
+
+form {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+input, select, button {
+    padding: 6px 8px;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+button {
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+button:hover {
+    background-color: #45a049;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background: #f0f0f0;
+    font-weight: 600;
+}
+tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+tbody tr:hover {
+    background: #e0f7fa;
+}
+
+.table-chart {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+.table-chart > div {
+    flex: 1;
+    min-width: 300px;
+}
+@media (max-width: 768px) {
+    .flex-row, .table-chart {
+        flex-direction: column;
+    }
+}

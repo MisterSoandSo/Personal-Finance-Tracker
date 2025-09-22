@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Finance Tracker</h1>
+
+  <!-- Two-column layout -->
+  <div class="flex-row">
+
+    <!-- Left column -->
+    <div class="column">
+      <form id="uploadForm" enctype="multipart/form-data">
+        <h3>Upload Transactions / Receipts</h3>
+        <input id="fileInput" type="file" name="file" hidden>
+        <button type="button" onclick="document.getElementById('fileInput').click()">📂 Choose File</button>
+        <button type="button" onclick="document.getElementById('cameraInput').click()">📷 Take Photo</button>
+        <input id="cameraInput" type="file" name="file" accept="image/*" capture="environment" hidden>
+        <button type="submit">Upload</button>
+        </form>
+
+      <form id="backupForm" action="/backup" method="get">
+        <h3>Download Backup</h3>
+        <button type="submit">Download</button>
+      </form>
+
+      <form id="categoryForm">
+        <h3>Add New Category</h3>
+        <input type="text" name="name" placeholder="Category name" required>
+        <button type="submit">➕ Add Category</button>
+      </form>
+    </div>
+
+    <!-- Right column -->
+    <div class="column">
+      <form id="expenseForm">
+        <h3>Add Expense</h3>
+        <label>Details: <input type="text" name="details" required></label><br><br>
+        <label>Amount: <input type="number" step="0.01" name="amount" required></label><br><br>
+        <label>Type:
+          <select name="debit_credit">
+            <option value="Debit">Debit</option>
+            <option value="Credit">Credit</option>
+          </select>
+        </label><br><br>
+        <label>Category:
+          <select name="category" id="expense-category"></select>
+        </label><br><br>
+        <button type="submit">Add</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Transactions table and chart side by side -->
+  <div class="table-chart">
+    <div>
+        <h2>Transactions</h2>
+        <label for="txn-filter">View:</label>
+        <select id="txn-filter" onchange="loadTransactions()">
+            <option value="latest">Latest 10</option>
+            <option value="month">This Month</option>
+            <option value="all">All</option>
+        </select>
+
+        <table>
+        <thead>
+            <tr>
+            <th>Date</th>
+            <th>Details</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Category</th>
+            </tr>
+        </thead>
+        <tbody id="txn-body"></tbody>
+        <tfoot>
+            <tr>
+            <td colspan="2"><strong>Total:</strong></td>
+            <td id="txn-total">0.00</td>
+            <td colspan="2"></td>
+            </tr>
+        </tfoot>
+        </table>
+        </div>
+
+
+    <div>
+      <h2>Spending by Category</h2>
+      <canvas id="categoryChart" width="400" height="200"></canvas>
+    </div>
+  </div>
+
+
+<script src="/static/backend.js"></script>
+
+</body>
+</html>
