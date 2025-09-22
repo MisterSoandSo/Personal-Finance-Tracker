@@ -183,3 +183,4 @@ cython_debug/
 *.db
 *.csv
 *.zip
+app/data/receipts/*
